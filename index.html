@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Way To Learn Academy — Inscription</title>
+  <style>
+    :root {
+      --orange: #E8630A;
+      --navy: #1B2A4A;
+      --white: #FFFFFF;
+      --light: #F8F9FA;
+      --gray: #6B7280;
+      --border: #D1D5DB;
+      --success: #10B981;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--light);
+      color: var(--navy);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, #243356 100%);
+      padding: 28px 20px 24px;
+      text-align: center;
+      color: var(--white);
+    }
+    .header .logo-icon {
+      width: 56px; height: 56px;
+      background: var(--orange);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 28px;
+    }
+    .header h1 {
+      font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+    }
+    .header h1 span { color: var(--orange); }
+    .header p {
+      font-size: 13px; color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+    .container {
+      max-width: 520px; margin: 0 auto; padding: 20px 16px 40px;
+    }
+    form {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .section-title {
+      font-size: 14px; font-weight: 700; color: var(--navy);
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin: 24px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--orange);
+    }
+    .section-title:first-of-type { margin-top: 0; }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px; font-weight: 600; color: var(--navy);
+      margin-bottom: 4px;
+    }
+    label .required { color: var(--orange); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--navy);
+      transition: border 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(232, 99, 10, 0.1);
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    textarea { resize: vertical; min-height: 60px; }
+    .row { display: flex; gap: 12px; }
+    .row .field { flex: 1; }
+    .radio-group, .checkbox-group {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .radio-btn, .check-btn {
+      flex: 1; min-width: 80px;
+    }
+    .radio-btn input, .check-btn input {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    .radio-btn label, .check-btn label {
+      display: block; text-align: center;
+      padding: 10px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .radio-btn input:checked + label,
+    .check-btn input:checked + label {
+      border-color: var(--orange);
+      background: rgba(232, 99, 10, 0.08);
+      color: var(--orange);
+      font-weight: 600;
+    }
+    .english-levels {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .english-levels .radio-btn label {
+      font-size: 12px; padding: 12px 8px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 24px;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-size: 16px; font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .submit-btn:hover { background: #d1580a; }
+    .submit-btn:active { transform: scale(0.98); }
+    .footer {
+      text-align: center; margin-top: 16px;
+      font-size: 12px; color: var(--gray);
+    }
+    .footer a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    .success-msg {
+      display: none; text-align: center; padding: 40px 20px;
+    }
+    .success-msg .check {
+      width: 64px; height: 64px;
+      background: var(--success); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; font-size: 32px; color: white;
+    }
+    .success-msg h2 { font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+    .success-msg p { font-size: 14px; color: var(--gray); }
+    @media (max-width: 400px) {
+      .row { flex-direction: column; gap: 0; }
+      .english-levels { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-icon">🎓</div>
+  <h1>WAY <span>TO</span> LEARN</h1>
+  <p>Formulaire d'inscription — Académie</p>
+</div>
+
+<div class="container">
+
+  <form id="enroll-form" action="https://formsubmit.co/jmulongoy@waytolearn.academy" method="POST">
+    <!-- Honeypot anti-spam -->
+    <input type="text" name="_honey" style="display:none">
+    <!-- Redirect and customization -->
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_subject" value="Nouvelle inscription — WTL Academy">
+    <input type="hidden" name="_next" value="#">
+
+    <!-- Identity -->
+    <div class="section-title">🧑 Identité</div>
+    <div class="row">
+      <div class="field">
+        <label>Nom <span class="required">*</span></label>
+        <input type="text" name="Nom" required placeholder="Votre nom">
+      </div>
+      <div class="field">
+        <label>Postnom <span class="required">*</span></label>
+        <input type="text" name="Postnom" required placeholder="Votre postnom">
+      </div>
+    </div>
+    <div class="field">
+      <label>Prénom <span class="required">*</span></label>
+      <input type="text" name="Prénom" required placeholder="Votre prénom">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Date de naissance <span class="required">*</span></label>
+        <input type="date" name="Date de naissance" required>
+      </div>
+      <div class="field">
+        <label>Lieu de naissance <span class="required">*</span></label>
+        <input type="text" name="Lieu de naissance" required placeholder="Ville / Territoire">
+      </div>
+    </div>
+    <div class="field">
+      <label>Sexe <span class="required">*</span></label>
+      <div class="radio-group">
+        <div class="radio-btn">
+          <input type="radio" name="Sexe" value="Masculin" id="sexe-m" required>
+          <label for="sexe-m">Masculin</label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Sexe" value="Féminin" id="sexe-f" required>
+          <label for="sexe-f">Féminin</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="section-title">📱 Contact</div>
+    <div class="field">
+      <label>Adresse de résidence <span class="required">*</span></label>
+      <input type="text" name="Adresse" required placeholder="Quartier, Commune, Ville">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Téléphone principal <span class="required">*</span></label>
+        <input type="tel" name="Téléphone" required placeholder="+243 8XX XXX XXX">
+      </div>
+      <div class="field">
+        <label>Téléphone secondaire</label>
+        <input type="tel" name="Téléphone secondaire" placeholder="+243 8XX XXX XXX">
+      </div>
+    </div>
+    <div class="field">
+      <label>Adresse email</label>
+      <input type="email" name="Email" placeholder="exemple@email.com">
+    </div>
+
+    <!-- Education & Work -->
+    <div class="section-title">🎓 Formation & Profession</div>
+    <div class="field">
+      <label>Niveau d'étude <span class="required">*</span></label>
+      <select name="Niveau d'étude" required>
+        <option value="" disabled selected>Sélectionnez votre niveau</option>
+        <option value="Secondaire">Secondaire</option>
+        <option value="Graduat">Graduat</option>
+        <option value="Licence">Licence</option>
+        <option value="Master">Master / DEA / DESS</option>
+        <option value="Doctorat">Doctorat</option>
+        <option value="Autodidacte">Autodidacte</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Profession actuelle</label>
+        <input type="text" name="Profession" placeholder="Votre métier">
+      </div>
+      <div class="field">
+        <label>Secteur d'activité</label>
+        <input type="text" name="Secteur d'activité" placeholder="Ex: Mines, IT, Santé...">
+      </div>
+    </div>
+    <div class="field">
+      <label>Poste actuel</label>
+      <input type="text" name="Poste actuel" placeholder="Votre fonction">
+    </div>
+
+    <!-- Computer & WhatsApp -->
+    <div class="section-title">💻 Équipement & Communication</div>
+    <div class="field">
+      <label>Possédez-vous un ordinateur portable personnel ? <span class="required">*</span></label>
+      <div class="radio-group">
+        <div class="radio-btn">
+          <input type="radio" name="Ordinateur portable" value="Oui" id="pc-oui" required>
+          <label for="pc-oui">Oui</label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Ordinateur portable" value="Non" id="pc-non" required>
+          <label for="pc-non">Non</label>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Acceptez-vous d'intégrer le groupe WhatsApp de l'académie ? <span class="required">*</span></label>
+      <div class="radio-group">
+        <div class="radio-btn">
+          <input type="radio" name="WhatsApp" value="Oui" id="wa-oui" required>
+          <label for="wa-oui">Oui</label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="WhatsApp" value="Non" id="wa-non" required>
+          <label for="wa-non">Non</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <div class="section-title">🗣️ Niveau d'Anglais</div>
+    <div class="field">
+      <label>Choisissez le niveau qui vous correspond le mieux <span class="required">*</span></label>
+      <div class="english-levels">
+        <div class="radio-btn">
+          <input type="radio" name="Niveau d'anglais" value="Débutant" id="en-b" required>
+          <label for="en-b">Débutant<br><small>Peu ou pas de connaissance</small></label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Niveau d'anglais" value="Intermédiaire" id="en-i" required>
+          <label for="en-i">Intermédiaire<br><small>Comprend et se fait comprendre</small></label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Niveau d'anglais" value="Avancé" id="en-a" required>
+          <label for="en-a">Avancé<br><small>À l'aise dans la plupart des contextes</small></label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Niveau d'anglais" value="Courant" id="en-c" required>
+          <label for="en-c">Courant<br><small>Maîtrise complète, y compris pro</small></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Training -->
+    <div class="section-title">📚 Formation</div>
+    <div class="field">
+      <label>Formation concernée <span class="required">*</span></label>
+      <select name="Formation" required>
+        <option value="" disabled selected>Sélectionnez la formation</option>
+        <option value="IT Essentials">IT Essentials (Support IT & Fondamentaux)</option>
+        <option value="Cisco CCST">Cisco CCST Networking</option>
+        <option value="Cisco CCNA">Cisco CCNA</option>
+        <option value="MOS Excel">Microsoft Office Specialist — Excel</option>
+        <option value="Power BI">Microsoft Power BI</option>
+        <option value="Développement Web">Développement Web & Mobile</option>
+        <option value="Cybersécurité">Cybersécurité & Surveillance</option>
+        <option value="Gestion de Projets & IA">Gestion de Projets & IA</option>
+        <option value="Manager QHSE">Manager QHSE (ISO 9001, 14001, 45001)</option>
+        <option value="Superviseur Safety">Superviseur Safety</option>
+        <option value="CompTIA A+">CompTIA A+</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Horaire préféré <span class="required">*</span></label>
+      <div class="radio-group">
+        <div class="radio-btn">
+          <input type="radio" name="Horaire" value="8h30 - 10h30" id="h-m" required>
+          <label for="h-m">8h30 – 10h30</label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Horaire" value="15h00 - 17h00" id="h-a" required>
+          <label for="h-a">15h00 – 17h00</label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Horaire" value="17h30 - 19h30" id="h-s" required>
+          <label for="h-s">17h30 – 19h30</label>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Mode de formation <span class="required">*</span></label>
+      <div class="radio-group">
+        <div class="radio-btn">
+          <input type="radio" name="Mode" value="En présentiel" id="m-pres" required>
+          <label for="m-pres">En présentiel</label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="Mode" value="En ligne" id="m-online" required>
+          <label for="m-online">En ligne</label>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">📩 Envoyer mon inscription</button>
+
+    <div class="footer" style="margin-top:16px">
+      <p>📍 N°776, Av. Ungu Ngandu, Q/Latin, C/Manika, Kolwezi<br>
+      🌐 <a href="https://waytolearn.academy">waytolearn.academy</a> · ✉️ contact@waytolearn.academy</p>
+    </div>
+  </form>
+
+  <div class="success-msg" id="success-msg">
+    <div class="check">✓</div>
+    <h2>Inscription envoyée !</h2>
+    <p>Nous avons bien reçu votre formulaire.<br>L'équipe WTL vous contactera très bientôt.</p>
+  </div>
+
+</div>
+
+<script>
+  const form = document.getElementById('enroll-form');
+  form.addEventListener('submit', function(e) {
+    // Show success after a brief delay (FormSubmit handles the actual submission)
+    setTimeout(function() {
+      form.style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }, 500);
+  });
+</script>
+</body>
+</html>
