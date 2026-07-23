@@ -28,18 +28,11 @@
       text-align: center;
       color: var(--white);
     }
-    .header .logo-icon {
-      width: 56px; height: 56px;
-      background: var(--orange);
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 12px;
-      font-size: 28px;
+    .header .logo-img {
+      width: 140px; height: auto;
+      display: block;
+      margin: 0 auto 16px;
     }
-    .header h1 {
-      font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
-    }
-    .header h1 span { color: var(--orange); }
     .header p {
       font-size: 13px; color: rgba(255,255,255,0.7);
       margin-top: 4px;
@@ -167,9 +160,8 @@
 <body>
 
 <div class="header">
-  <div class="logo-icon">🎓</div>
-  <h1>WAY <span>TO</span> LEARN</h1>
-  <p>Formulaire d'inscription — Académie</p>
+  <img src="logo.png" alt="Way To Learn Academy" class="logo-img">
+  <p>Formulaire d'inscription</p>
 </div>
 
 <div class="container">
@@ -183,7 +175,7 @@
     <input type="hidden" name="_next" value="#">
 
     <!-- Identity -->
-    <div class="section-title">🧑 Identité</div>
+    <div class="section-title">Identité</div>
     <div class="row">
       <div class="field">
         <label>Nom <span class="required">*</span></label>
@@ -223,7 +215,7 @@
     </div>
 
     <!-- Contact -->
-    <div class="section-title">📱 Contact</div>
+    <div class="section-title">Contact</div>
     <div class="field">
       <label>Adresse de résidence <span class="required">*</span></label>
       <input type="text" name="Adresse" required placeholder="Quartier, Commune, Ville">
@@ -244,7 +236,7 @@
     </div>
 
     <!-- Education & Work -->
-    <div class="section-title">🎓 Formation & Profession</div>
+    <div class="section-title">Formation & Profession</div>
     <div class="field">
       <label>Niveau d'étude <span class="required">*</span></label>
       <select name="Niveau d'étude" required>
@@ -273,7 +265,7 @@
     </div>
 
     <!-- Computer & WhatsApp -->
-    <div class="section-title">💻 Équipement & Communication</div>
+    <div class="section-title">Équipement & Communication</div>
     <div class="field">
       <label>Possédez-vous un ordinateur portable personnel ? <span class="required">*</span></label>
       <div class="radio-group">
@@ -302,7 +294,7 @@
     </div>
 
     <!-- Language -->
-    <div class="section-title">🗣️ Niveau d'Anglais</div>
+    <div class="section-title">Niveau d'Anglais</div>
     <div class="field">
       <label>Choisissez le niveau qui vous correspond le mieux <span class="required">*</span></label>
       <div class="english-levels">
@@ -326,7 +318,7 @@
     </div>
 
     <!-- Training -->
-    <div class="section-title">📚 Formation</div>
+    <div class="section-title">Formation</div>
     <div class="field">
       <label>Formation concernée <span class="required">*</span></label>
       <select name="Formation" required>
@@ -375,17 +367,17 @@
       </div>
     </div>
 
-    <button type="submit" class="submit-btn">📩 Envoyer mon inscription</button>
+    <button type="submit" class="submit-btn">Envoyer mon inscription</button>
 
     <div class="footer" style="margin-top:16px">
-      <p>📍 N°776, Av. Ungu Ngandu, Q/Latin, C/Manika, Kolwezi<br>
-      🌐 <a href="https://waytolearn.academy">waytolearn.academy</a> · ✉️ contact@waytolearn.academy</p>
+      <p>N°776, Av. Ungu Ngandu, Q/Latin, C/Manika, Kolwezi<br>
+      <a href="https://waytolearn.academy">waytolearn.academy</a> — contact@waytolearn.academy</p>
     </div>
   </form>
 
   <div class="success-msg" id="success-msg">
-    <div class="check">✓</div>
-    <h2>Inscription envoyée !</h2>
+    <div class="check">&check;</div>
+    <h2>Inscription envoyée</h2>
     <p>Nous avons bien reçu votre formulaire.<br>L'équipe WTL vous contactera très bientôt.</p>
   </div>
 
